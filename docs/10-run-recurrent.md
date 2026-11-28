@@ -346,9 +346,14 @@ La commande affiche `réinjectées depuis l'historique : N`. **N vaut 0 en régi
 autre nombre est un signal : une ligne supprimée à la main, un classeur d'un autre poste pas
 encore synchronisé, ou le premier run après une migration sans classeur zéro.
 
-Un `DELTA_<run>.csv` antérieur sans onglet `DELTA_<run>` dans la base est signalé : ses leads ne
-figurent pas dans SUIVI_LEADS, et n'y sont jamais réinjectés (ils y entreraient « À contacter »
-à tort).
+Un `DELTA_<run>.csv` antérieur d'un run préparé en mode partagé (`runs/<run>/proprietaire.json`
+présent) sans onglet `DELTA_<run>` dans la base est signalé : ses leads ne figurent pas dans
+SUIVI_LEADS, et n'y sont jamais réinjectés (ils y entreraient « À contacter » à tort). Un DELTA
+migré n'a jamais d'onglet dans les classeurs du mode partagé : il n'est pas signalé.
+
+Un DELTA migré au nom libre (`DELTA_23-09.csv`, sans année) se lit avant les DELTA datés, par
+ordre alphabétique. Pour qu'il prenne sa place chronologique, le renommer une fois pour toutes
+au format `DELTA_JJ-MM-AAAA.csv` dans `historique/`.
 
 Le classeur puis le DELTA s'écrivent par un temporaire `….tmp`, remplacé à la fin. Une écriture
 refusée (fichier ouvert, Drive qui verrouille) ne marque pas le run finalisé : relancer
