@@ -659,7 +659,10 @@ def _anterieurs(
             ignores.append(os.path.basename(f))
             continue
         r = run_du_fichier(f)
-        if r is not None and f"DELTA_{r}" not in onglets:
+        # seul un run préparé en mode partagé (proprietaire.json) doit avoir son onglet dans la
+        # base ; un DELTA migré n'en aura jamais, le signaler se répéterait à chaque run
+        if (r is not None and f"DELTA_{r}" not in onglets
+                and os.path.exists(os.path.join(emp.runs, r, PROPRIETAIRE))):
             sans_onglet.append(r)
         for ligne in lu:
             # F4 : une organisation blacklistée n'est jamais réinjectée

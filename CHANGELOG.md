@@ -5,6 +5,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Unreleased]
 
 ### Corrigé
+- `finaliser` partagé ne signale plus, à chaque run, les DELTA migrés absents des onglets du classeur
+  de base : seul un run préparé en mode partagé (`proprietaire.json`) doit y avoir son onglet.
 - `finaliser` refuse une ligne conservée sans permalien (`url_post` vide ou URL de recherche) et un
   score positif sans `commentaire_scoring` (PL-06). L'avertissement « en observation » (F4) est
   désormais ajouté au commentaire après les garde-fous : il ne masque plus un score non tracé.

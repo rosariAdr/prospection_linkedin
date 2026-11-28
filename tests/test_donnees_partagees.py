@@ -583,8 +583,16 @@ def test_l_option_base_est_controlee(env, capsys):
     assert "Ecole Externe" in [p["auteur"] for p in _onglet(_classeur(env, R2))]
 
 
+def _run_partage(env, run):
+    """Trace d'un run préparé en mode partagé : `prepare` écrit toujours `proprietaire.json`."""
+    d = env.donnees / "runs" / run
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "proprietaire.json").write_text(json.dumps({"poste": "PC-A"}), encoding="utf-8")
+
+
 def test_un_delta_anterieur_absent_de_la_base_est_signale(env, capsys):
     construire([_post("Ecole Alpha")], run=R1, sortie=str(_classeur(env, R1)))
+    _run_partage(env, R0)
     _ecrire_csv(env.donnees / "historique" / f"DELTA_{R0}.csv", COLS, [_post("Ecole Zeta")])
     _ecrire_csv(env.donnees / "historique" / f"DELTA_{R1}.csv", COLS, [_post("Ecole Alpha")])
     _scored(env, R2, [_post("Ecole Gamma")])
@@ -1276,3 +1284,16 @@ def test_une_autre_erreur_d_ecriture_laisse_le_run_non_finalise(env, capsys, mon
     assert _tmp_restants(env) == []
     assert code == 2
     assert "pas marqué finalisé" in capsys.readouterr().err
+
+
+def test_un_delta_migre_absent_de_la_base_n_est_pas_signale(env, capsys):
+    """Un DELTA migré (sans `proprietaire.json`, nom daté ou libre) n'aura jamais d'onglet dans
+    les classeurs du mode partagé : le signaler répéterait le même avertissement à chaque run."""
+    _ecrire_csv(env.donnees / "historique" / f"DELTA_{R0}.csv", COLS, [_post("Ecole Zeta")])
+    _ecrire_csv(env.donnees / "historique" / "DELTA_23-09.csv", COLS, [_post("Ecole Eta")])
+    _scored(env, R1, [_post("Ecole Gamma")])
+    assert _cmd(env, "finaliser", "--run", R1) == 0
+    err = capsys.readouterr().err
+    assert "pas d'onglet" not in err
+    # les lignes migrées sont bien réinjectées au MASTER : seul l'avertissement disparaît
+    assert {"Ecole Zeta", "Ecole Eta"} <= {p["auteur"] for p in _onglet(_classeur(env, R1))}
