@@ -29,6 +29,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
   recalculées (voir `docs/04`).
 - `scripts/harvester.js` ne se termine plus par des restes de bloc Markdown, qui le rendaient
   invalide en JavaScript.
+- `AGENTS.md` §7 décrivait un dépôt local sans remote, initialisé par `init-repo.ps1`. Il décrit
+  désormais le dépôt GitHub public, l'import anonymisé, la protection de `main` et `dev`, et la
+  clé de contenu calculée sur le corps du post.
 
 ### Ajouté
 - `tests/test_run.py` : tests fonctionnels de `prepare` et `finaliser` sur un faux dépôt temporaire
@@ -83,6 +86,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
   ce qu'il a écarté ou bloqué. Elle passe toujours son propre `--donnees` et ignore
   `PROSPECTION_DONNEES`. Code 0 si chaque garde-fou a été vu, 2 sinon. `tests/test_scenario_demo.py`
   ajoute les tests de scénario à la pyramide (AGENTS §5).
+- `tests/test_harvester.py` : la porte vérifie la syntaxe de `scripts/harvester.js`
+  (`node --check`) ; le test est sauté si `node` est absent.
 
 ## [1.0.0] — 2026-09-24
 
