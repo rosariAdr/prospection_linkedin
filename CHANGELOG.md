@@ -80,6 +80,12 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
   `config*.yaml` sauf un gabarit `templates/<nom>.example.yaml`, et les PDF. `tests/conftest.py` retire `PROSPECTION_DONNEES` de l'environnement de
   chaque test. Nouveaux tests : emplacements, verrou, poste, migration, lignes d'historique
   antérieures, et un scénario sur plusieurs PC, en données fictives dans un dossier temporaire.
+- `demo` (`prospection/demo.py`) : démo rejouable hors ligne, en quelques secondes. Deux runs
+  fictifs en mode partagé, dans un dossier temporaire, par les vraies commandes (`lots --run`,
+  `prepare`, scoring simulé, `finaliser`), et un bilan qui montre chaque garde-fou en action, avec
+  ce qu'il a écarté ou bloqué. Elle passe toujours son propre `--donnees` et ignore
+  `PROSPECTION_DONNEES`. Code 0 si chaque garde-fou a été vu, 2 sinon. `tests/test_scenario_demo.py`
+  ajoute les tests de scénario à la pyramide (AGENTS §5).
 - `tests/test_harvester.py` : la porte vérifie la syntaxe de `scripts/harvester.js`
   (`node --check`) ; le test est sauté si `node` est absent.
 
