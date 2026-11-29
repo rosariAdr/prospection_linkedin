@@ -890,6 +890,12 @@ def _cmd_initialiser(args: argparse.Namespace) -> int:
     return cmd_initialiser(args)
 
 
+def _cmd_demo(args: argparse.Namespace) -> int:
+    from .demo import cmd_demo
+
+    return cmd_demo(args)
+
+
 def main(argv: list[str] | None = None) -> int:
     # --donnees est acceptée avant ET après la sous-commande ; SUPPRESS : la valeur absente d'un
     # côté n'écrase pas celle donnée de l'autre
@@ -947,6 +953,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--classeur", default=None)
     p.add_argument("--gabarit", action="store_true")
     p.set_defaults(func=_cmd_initialiser)
+
+    p = sub.add_parser("demo", help="rejouer hors ligne deux runs fictifs dans un dossier "
+                                    "temporaire (ignore --donnees et PROSPECTION_DONNEES)")
+    p.set_defaults(func=_cmd_demo)
 
     args = ap.parse_args(argv)
     # chemins saisis par la personne : lus depuis le répertoire courant, donc rendus absolus

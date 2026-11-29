@@ -71,6 +71,25 @@ python -m prospection.run finaliser --run 24-09-2026 --base data/prospection_pre
 
 Mode opératoire détaillé : [`docs/10-run-recurrent.md`](docs/10-run-recurrent.md).
 
+## Rejouer la démo
+
+```bash
+python -m prospection.run demo
+```
+
+Deux runs fictifs, hors ligne (ni Chrome, ni LinkedIn, ni réseau), en quelques secondes. La
+commande crée un dossier de données partagé dans un dossier temporaire et y enchaîne les vraies
+commandes : `lots --run`, `prepare` sur des JSON d'agents inventés, un scoring simulé, puis
+`finaliser`. Elle affiche la sortie de chaque commande, puis le bilan des garde-fous vus en
+action : verrou, run incomplet puis repris, post recapturé reconnu par sa clé de contenu, F4
+(blacklist et observation), seuil de conservation, téléphone dans un commentaire public, URL de
+recherche au lieu du permalien, score sans son détail, livrable bloqué, ligne supprimée à la main
+puis réinjectée, MASTER cumulatif. Code 0 si chacun a été vu.
+
+La démo passe toujours son propre `--donnees` : elle ignore `PROSPECTION_DONNEES` et ne touche
+jamais au vrai dossier de données. Le dossier temporaire est gardé pour ouvrir le classeur produit ;
+il se supprime à la main. Les tests `tests/test_scenario_demo.py` rejouent la même démo.
+
 ## Structure
 
 ```
@@ -81,7 +100,8 @@ prospection/        le package : clés, dates, config, dédup, garde-fous, class
   dedup.py          déduplication d'un run contre l'historique
   verify.py         garde-fous bloquants avant livraison
   workbook.py       MASTER / DELTA / SUIVI_LEADS
-  run.py            prepare · finaliser · lots · verrou · poste · initialiser-donnees
+  run.py            prepare · finaliser · lots · verrou · poste · initialiser-donnees · demo
+  demo.py           démo rejouable hors ligne : deux runs fictifs, chaque garde-fou en action
   emplacements.py   mode local, ou dossier de données partagé hors du dépôt
   verrou.py         verrou de run sur le dossier partagé
   poste.py          contrôle d'un PC avant un run
