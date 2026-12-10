@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ## [Unreleased]
 
+### Modifié (process)
+- `AGENTS.md` §7 : process allégé repris de `facturation_auto`, en vigueur depuis le 10/12/2026 : lots de
+  2 ou 3 tickets, une seule session de code à la fois, tests ciblés, seule la garde principale cassée
+  une fois, banque complète une fois avant le push, revue courte (renforcée par un seul relecteur sur
+  les zones sensibles), suivi et 💡 une fois par vague, recette en fin de lot sur une copie des données.
+  La CI garde ses deux jobs, exigés par la protection de branche.
+
 ### Corrigé
 - `finaliser` partagé ne signale plus, à chaque run, les DELTA migrés absents des onglets du classeur
   de base : seul un run préparé en mode partagé (`proprietaire.json`) doit y avoir son onglet.
